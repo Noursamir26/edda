@@ -163,6 +163,8 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
 
 .card{content-visibility:auto;contain-intrinsic-size:260px 330px}
 .card .ph{background:radial-gradient(circle at 50% 40%,#fff,#F3EFE6)}
+.card .ph:has(img.k){background:#17171B}.card .ph img.k{width:100%;height:100%;object-fit:cover}
+.card .ph .mono{background:radial-gradient(circle at 50% 40%,#2A2419,#17171B 70%)!important;color:var(--gold)!important;text-shadow:none!important}
 .more{grid-column:1/-1;display:flex;justify-content:center;padding:10px 0 24px}
 .hero h1{text-shadow:0 2px 30px rgba(0,0,0,.5)}
 .btn:focus-visible,.chip:focus-visible,.add:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
@@ -296,7 +298,7 @@ try{cart=JSON.parse(localStorage.getItem('edda_cart')||'{}')}catch(e){cart={}}
 var CAT='الكل',Q='';
 function money(n){return n.toLocaleString('en-US')+' جنيه'}
 function ph(){return '<div class="mono">ع</div>'}
-function imgHtml(p){return p.i?'<img src="img/'+p.b+'.webp" alt="" loading="lazy" decoding="async" onerror="this.outerHTML=ph()">':ph()}
+function imgHtml(p){return p.i?'<img'+(p.k?' class="k"':'')+' src="img/'+p.b+'.webp" alt="" loading="lazy" decoding="async" onerror="this.outerHTML=ph()">':ph()}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function cats(){var m={};PRODUCTS.forEach(function(p){m[p.c]=(m[p.c]||0)+1});return m}
 function renderChips(){var m=cats(),h='<button class="chip'+(CAT==='الكل'?' on':'')+'" data-c="الكل">الكل <span class="n">'+PRODUCTS.length+'</span></button>';
