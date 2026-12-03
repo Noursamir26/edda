@@ -175,6 +175,10 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
  .card:hover{transform:none;box-shadow:none}
  .bigword{font-size:78vw}
 }
+
+.dlvbar{background:var(--goldsoft);border-block:1px solid rgba(191,149,63,.3);color:var(--gold2);text-align:center;font-weight:800;font-size:13.5px;padding:9px 12px;margin-top:-6px}
+.sumrow{display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2);margin-top:8px}.sumrow b{color:var(--ink)}
+.alx{font-weight:700;color:var(--gold2)}.alxn{color:var(--gold2);font-weight:700;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -210,6 +214,7 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
   <div class="scrollhint">اسكرول<span></span></div>
 </section>
 
+<div class="dlvbar">🚚 التوصيل داخل إسكندرية فقط · 30 جنيه للطلب</div>
 <div class="mqwrap"><div class="marquee"><div class="marquee-in" id="mq"></div></div></div>
 
 <section id="why"><div class="wrap">
@@ -218,12 +223,12 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
     <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div><b>كل المستهلكات في مكان واحد</b><span>شفرات، واكس، صبغات، شامبو، معقمات — قايمة كاملة بتتجدد.</span></div>
     <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><b>أسعار جملة واضحة</b><span>السعر مكتوب قدام كل منتج — مفيش مفاجآت ولا مكالمات.</span></div>
     <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.9 8.9 0 0 1-4-1L3 20l1.3-5.2a8.2 8.2 0 0 1-1-4A8.4 8.4 0 0 1 12 3.2a8.4 8.4 0 0 1 9 8.3z"/></svg></div><b>طلب في دقيقة على واتساب</b><span>اختار منتجاتك، اكتب بياناتك، والطلب يوصلنا جاهز.</span></div>
-    <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div><b>توصيل لباب المحل</b><span>بنغطي إسكندرية — سجل عنوان محلك مرة واحدة وخلاص.</span></div>
+    <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div><b>توصيل لباب المحل</b><span>داخل إسكندرية فقط — 30 جنيه للطلب. سجل عنوان محلك مرة واحدة وخلاص.</span></div>
   </div>
   <div class="stats rv">
     <div class="stat"><b id="statN">+480</b><span>منتج متاح</span></div>
     <div class="stat"><b>جملة</b><span>أسعار للصالونات</span></div>
-    <div class="stat"><b>إسكندرية</b><span>توصيل سريع</span></div>
+    <div class="stat"><b>30 جنيه</b><span>توصيل إسكندرية فقط</span></div>
   </div>
 </div></section>
 
@@ -249,9 +254,12 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
   <div class="dform">
     <label>الاسم *</label><input id="cName" placeholder="اسمك الكريم">
     <label>رقم الموبايل *</label><input id="cPhone" inputmode="tel" placeholder="01xxxxxxxxx">
-    <label>عنوان المحل *</label><input id="cAddr" placeholder="المنطقة / الشارع / علامة مميزة">
+    <label>عنوان المحل * <small class="alx">(التوصيل لإسكندرية فقط)</small></label><input id="cAddr" placeholder="الحي / الشارع / علامة مميزة (داخل إسكندرية)">
+    <div class="sumrow"><span>المنتجات</span><b id="dSub">0 جنيه</b></div>
+    <div class="sumrow"><span>التوصيل (إسكندرية فقط)</span><b>30 جنيه</b></div>
     <div class="total"><span>الإجمالي</span><b id="dTotal">0 جنيه</b></div>
     <button class="btn" id="sendOrder">أرسل الطلب عبر واتساب</button>
+    <div class="note alxn">🚚 التوصيل داخل إسكندرية فقط — 30 جنيه على كل طلب.</div>
     <div class="note">هيفتح واتساب برسالة جاهزة فيها طلبك — دوس إرسال وهنكلمك للتأكيد.</div>
   </div>
 </aside>
@@ -263,8 +271,9 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
     <div class="dform" style="border:0;padding:0;background:none">
       <label>الاسم *</label><input id="sName" placeholder="اسمك الكريم">
       <label>رقم الموبايل *</label><input id="sPhone" inputmode="tel" placeholder="01xxxxxxxxx">
-      <label>عنوان المحل *</label><input id="sAddr" placeholder="المنطقة / الشارع / علامة مميزة">
+      <label>عنوان المحل * <small class="alx">(التوصيل لإسكندرية فقط)</small></label><input id="sAddr" placeholder="الحي / الشارع / علامة مميزة (داخل إسكندرية)">
       <button class="btn" id="sendSignup">تسجيل</button>
+      <div class="note alxn">🚚 بنوصّل داخل إسكندرية فقط، بـ 30 جنيه للطلب.</div>
       <div class="note" id="signupMsg"></div>
     </div>
   </div>
@@ -278,7 +287,7 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="config.js"></script>
 <script>
-var WA='201221294046';
+var WA='201221294046';var DELIVERY=30;
 var LOGO64='data:image/webp;base64,UklGRr4EAABXRUJQVlA4ILIEAABQGgCdASqoAGAAPlEmkEWjoiGTaSTYOAUEtIBrRs/YAPQAqyj+jds/9h5c0+M/CcO+0j/gvyo4iTjX9H/1nGR21XkweJZQA/N/ns55npP/u+4T+q3/T/uXaK/bn2aSgJqRASQcboQfG274PfZcnGIex2btSGHmOGNc0Hcyv9l8hHE8lVXtKdtbMr0vX4ddd/nT5MvYo06yuNlJXa0rjMT99Oc0QEo6NHjr2NnxWO0d/f0jW0VRczh0DhztsnnRMTDUe887daf3Pv4EZldhiK2upBk60XVImFOQhUAA/v0dc7ChWpgAAU1yPb/AeN3Hv2s3Am8PCxijkFa+koit798KTV50ntO8PCykBqgMxa7yx4vHSzLbV3UDLLXAOsPnl7YuMbCGXxhN4iOERvVl4xL1k/D06U1oxtiKCdgyrnKzka5mKhODtvqxxyxSengQG2CKoLRa8tqSR1etpoRybz9XE1O13GxILJJYoCot4L4Z4CNLZwCD7frJx+2PSFejSPZW6BvXizVWjreXeYoWMYTGdT8ABiUUSbtDZOoH86fR4gBD6bue9O/WAG8/epzMf9132/d604OyJpwO6x7T78Z7NGA7mpzG0uwUeDvYxlUm3ubRX2ovaZ0rFfM2yEaaKT//pzv4erYIV+PAhPnv1OE6LrZbWAxpiO9P6ovHO7w/PnSugkc39fny5jNQB3nyaahr/WxnU4Ud4nRfYiLChw9UQhAaklpzytI1saVSoSEpr/ZePdznYL9EM75xv75vOhiUFkp9VH6cI/AO2yGiylDDeoylgNDDDGpxPkXESqXlov9/YIeNFk1h9pcdXeoenSLkXXVtm/WTiB3op8toHYuB+tiUEGokizMtmYPfpr+AfntMqVLJXJg1xbrSkdFVyw/CxsN3921cOBUjpn59N9TbUbJL6ZNP/0MjVxLsmBk0dVz/3ro/KX1M5aa2VX3ruqNksT4vqE5z2vrr9OYJBNynMTGOgoZi6b+gKAZIEyxQo3fg8Ej/ASSMhD8wF8SNtmzSlIxn4ZpuXF5pXBlzJgOxVQcKxPhn7cZVZHFN/qyXCA8XXa+hzky7+5ViEGXQqnTZy/45+MrIYe/OcZmQO5rckI81uWuFf9hjSinFkMez/+QvmXh38PPrmtSP4Gr/h36/Xd+ayu/N6PWKdTIe2I9WOEESV11hwj3tK9b1c+zkGmizfNZNkUc02hNXCBBCqO8SJ00vP3dag4NxGLIJKONuXc3K5C8VIeNYwzbj3k8POEgIx7B8MUz7+VvsHqEaIMWc+NnUiDYssgyFDWtd+cPj4X6W+fLC2OKRGiq9882fi4P2E06VZ+RzlhzgjnVtCVvWYOMQ6UWf7F60W66kM5z1wTT/P/waapoh6ZXnrLx8zF0P9kMGGuquMSk9LNgpup7c1lTwNrWMz6mwdlc4JjuZAtgWtv7zOUz9eJqLEB7cmuvI0nAulEvRiq+LObYfornTKRef+rrVELYTr17rdWFAacZ6kWpcRQZVkLW/yaQBK9IuIb2Fftqyk1S9xKRVDbQ/3a7CaLJ9Guirow5dN+Im7anV+6dO1pzV+3pllR0chNVk/nDq+RUw4coJ0cdAAAAAAA==';
 document.getElementById('logoImg').src=LOGO64;
 document.getElementById('logoImg2').src=LOGO64;
@@ -310,12 +319,12 @@ function cartTotal(){var t=0;for(var b in cart){var p=byB(b);if(p)t+=p.p*cart[b]
 function syncBar(){var n=cartCount();
   document.getElementById('cartbar').className='cartbar'+(n?' show':'');
   document.getElementById('cartN').textContent=n;
-  document.getElementById('cartT').textContent=money(cartTotal())}
+  document.getElementById('cartT').textContent=money(cartTotal()+DELIVERY)+' · شامل التوصيل'}
 function renderDrawer(){var h='';
   for(var b in cart){var p=byB(b);if(!p)continue;
     h+='<div class="ditem">'+(p.i?'<img src="img/'+p.b+'.webp" alt="">':'')+'<div class="inm">'+esc(p.n)+'<div class="ipr">'+p.p+' جنيه</div></div><div class="qty"><button data-a="-" data-b="'+b+'">−</button><b>'+cart[b]+'</b><button data-a="+" data-b="'+b+'">+</button></div></div>'}
   document.getElementById('ditems').innerHTML=h||'<div class="empty">السلة فاضية — ضيف منتجات من الكتالوج.</div>';
-  document.getElementById('dTotal').textContent=money(cartTotal())}
+  document.getElementById('dSub').textContent=money(cartTotal());document.getElementById('dTotal').textContent=money(cartTotal()+DELIVERY)}
 function toast(t){var e=document.getElementById('toast');e.textContent=t;e.className='toast show';setTimeout(function(){e.className='toast'},1900)}
 function openEl(id){document.getElementById(id).classList.add('show');document.getElementById('overlay').classList.add('show')}
 function closeAll(){['drawer','signupModal'].forEach(function(i){document.getElementById(i).classList.remove('show')});document.getElementById('overlay').classList.remove('show')}
@@ -359,10 +368,10 @@ function sendOrder(){
   if(!valid(f))return;saveMe(f);
   var lines=[],i=1;
   for(var b in cart){var p=byB(b);if(!p)continue;lines.push((i++)+') '+p.n+' × '+cart[b]+' = '+(p.p*cart[b])+' ج')}
-  var total=cartTotal();
-  var msg='طلب جديد من موقع عِدّة%0A----------%0A'+encodeURIComponent(lines.join('\n'))+'%0A----------%0Aالإجمالي: '+total+' جنيه%0A%0Aالاسم: '+encodeURIComponent(f.name)+'%0Aالموبايل: '+encodeURIComponent(f.phone)+'%0Aعنوان المحل: '+encodeURIComponent(f.addr);
+  var sub=cartTotal(),total=sub+DELIVERY;
+  var msg='طلب جديد من موقع عِدّة%0A----------%0A'+encodeURIComponent(lines.join('\n'))+'%0A----------%0Aالمنتجات: '+sub+' جنيه%0Aالتوصيل (إسكندرية): '+DELIVERY+' جنيه%0Aالإجمالي: '+total+' جنيه%0A%0Aالاسم: '+encodeURIComponent(f.name)+'%0Aالموبايل: '+encodeURIComponent(f.phone)+'%0Aعنوان المحل: '+encodeURIComponent(f.addr);
   var items=[];for(var b2 in cart){var pp=byB(b2);if(pp)items.push({b:b2,q:cart[b2],p:pp.p})}
-  post({action:'order',name:f.name,phone:f.phone,address:f.addr,items:items,total:total});
+  post({action:'order',name:f.name,phone:f.phone,address:f.addr,items:items,subtotal:sub,delivery:DELIVERY,total:total});
   window.open('https://wa.me/'+WA+'?text='+msg,'_blank');
   cart={};saveCart();syncBar();renderDrawer();render();closeAll();toast('طلبك اتبعت — هنأكد معاك على واتساب')}
 /* motion: header, reveals, hero parallax */
