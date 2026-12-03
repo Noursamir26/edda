@@ -64,8 +64,9 @@ background:var(--goldsoft);padding:6px 16px;border-radius:999px;margin-bottom:20
 .scrollhint span{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:drop 1.6s ease-in-out infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 /* ---------- marquee ---------- */
+.mqwrap{overflow:hidden;margin:34px 0;padding:6px 0}
 .marquee{background:linear-gradient(90deg,var(--golddeep),var(--gold),var(--golddeep));color:#171205;overflow:hidden;padding:10px 0;
-transform:rotate(-1.2deg);margin:34px 0;border-block:1px solid rgba(0,0,0,.25)}
+transform:rotate(-1.2deg) scale(1.04);border-block:1px solid rgba(0,0,0,.25)}
 .marquee-in{display:flex;gap:34px;white-space:nowrap;font-weight:900;font-size:15px;animation:mq 26s linear infinite;width:max-content}
 @keyframes mq{to{transform:translateX(50%)}}
 /* ---------- sections ---------- */
@@ -195,7 +196,7 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
   <div class="scrollhint">اسكرول<span></span></div>
 </section>
 
-<div class="marquee"><div class="marquee-in" id="mq"></div></div>
+<div class="mqwrap"><div class="marquee"><div class="marquee-in" id="mq"></div></div></div>
 
 <section id="why"><div class="wrap">
   <div class="sec-h rv"><div class="k">ليه عِدّة؟</div><h2>شغل جملة، بشكل يليق بيك</h2></div>
@@ -359,7 +360,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
   gsap.to('.hero-in',{y:-70,opacity:.15,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'75% top',scrub:true}});
   fls.forEach(function(f,i){var r=parseFloat(f.dataset.r)||10;
     gsap.to(f,{y:(r>0?-1:1)*(90+i*24),rotation:r*2.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1.1}})});
-  gsap.from('.marquee',{y:40,opacity:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:'.marquee',start:'top 92%'}});
+  gsap.from('.mqwrap',{y:40,opacity:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:'.mqwrap',start:'top 92%'}});
 }else{
   var tick=false;
   addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;
