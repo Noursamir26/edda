@@ -37,10 +37,9 @@ font-family:inherit;font-size:14px;font-weight:800;padding:9px 18px;border-radiu
 .hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;
 background:radial-gradient(900px 500px at 50% 30%,#1E1B14 0%,var(--bg) 65%)}
 .hero-glow{position:absolute;top:8%;left:50%;width:640px;height:640px;transform:translateX(-50%);
-background:radial-gradient(circle,rgba(191,149,63,.22),rgba(191,149,63,.05) 45%,transparent 68%);pointer-events:none;filter:blur(6px)}
+background:radial-gradient(circle,rgba(191,149,63,.22),rgba(191,149,63,.05) 45%,transparent 68%);pointer-events:none}
 .bigword{position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);font-family:'Amiri',serif;font-weight:700;
-font-size:clamp(150px,38vw,420px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(191,149,63,.22);
-text-stroke:1.5px rgba(191,149,63,.22);pointer-events:none;user-select:none;white-space:nowrap}
+font-size:clamp(150px,38vw,420px);line-height:1;color:rgba(191,149,63,.055);pointer-events:none;user-select:none;white-space:nowrap}
 .fl{position:absolute;border-radius:18px;background:#232329;border:1px solid var(--line);padding:10px;
 box-shadow:0 18px 50px rgba(0,0,0,.5);will-change:transform;animation:bob 7s ease-in-out infinite}
 .fl img{width:100%;height:100%;object-fit:contain;border-radius:10px;background:#F7F4EE}
@@ -161,6 +160,20 @@ footer .fx{font-size:13px;color:var(--ink2)}
 footer .fx b{color:var(--ink)}
 footer a{color:var(--gold2);text-decoration:none;font-weight:700}
 @media(max-width:640px){.toolbar{top:62px}.header-in{gap:8px}.nav{gap:6px}.btn{padding:8px 13px;font-size:13px}.hero p{padding:0 8px}.grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.nav .txt{display:none}.logo{height:40px}.fl.f1{width:84px;height:84px}.fl.f3{width:80px;height:80px}.fl.f2,.fl.f4{display:none}}
+
+.card{content-visibility:auto;contain-intrinsic-size:260px 330px}
+.card .ph{background:radial-gradient(circle at 50% 40%,#fff,#F3EFE6)}
+.more{grid-column:1/-1;display:flex;justify-content:center;padding:10px 0 24px}
+.hero h1{text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.btn:focus-visible,.chip:focus-visible,.add:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@media(max-width:640px){
+ header.scr,.toolbar,.cartbar{backdrop-filter:none;-webkit-backdrop-filter:none}
+ header.scr{background:rgba(18,18,20,.97)}.toolbar{background:rgba(18,18,20,.97)}.cartbar{background:#1D1D22}
+ .fl{box-shadow:none;animation-duration:9s}.fl.f3,.fl.f4{display:none}
+ .marquee{transform:none}
+ .card:hover{transform:none;box-shadow:none}
+ .bigword{font-size:78vw}
+}
 </style>
 </head>
 <body>
@@ -282,10 +295,12 @@ function renderChips(){var m=cats(),h='<button class="chip'+(CAT==='الكل'?' 
 function matches(p){if(CAT!=='الكل'&&p.c!==CAT)return false;if(!Q)return true;
   var q=Q.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');var n=p.n.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
   return n.indexOf(q)>-1||p.b.indexOf(Q)>-1}
-function render(){var h='';
-  for(var k=0;k<PRODUCTS.length;k++){var p=PRODUCTS[k];if(!matches(p))continue;
+var SHOWN=48;
+function render(more){if(!more)SHOWN=48;var h='',cnt=0,left=0;
+  for(var k=0;k<PRODUCTS.length;k++){var p=PRODUCTS[k];if(!matches(p))continue;if(cnt>=SHOWN){left++;continue}cnt++;
     var inc=cart[p.b]?1:0;
     h+='<div class="card"><div class="ph">'+imgHtml(p)+'</div><div class="bd"><div class="nm">'+esc(p.n)+'</div><div class="pr"><b>'+p.p+'</b><span>جنيه</span></div><button class="add'+(inc?' in':'')+'" data-b="'+p.b+'">'+(inc?'في السلة ✓':'+ أضف للسلة')+'</button></div></div>'}
+  if(left)h+='<div class="more"><button class="btn ghost" id="moreBtn">عرض المزيد ('+left+')</button></div>';
   document.getElementById('grid').innerHTML=h||'<div class="empty">لا توجد نتائج مطابقة — جرّب كلمة تانية.</div>'}
 function saveCart(){try{localStorage.setItem('edda_cart',JSON.stringify(cart))}catch(e){}}
 function cartCount(){var n=0;for(var b in cart)n+=cart[b];return n}
@@ -308,6 +323,7 @@ document.addEventListener('click',function(e){
   if(t.dataset.c!==undefined&&t.classList.contains('chip')){CAT=t.dataset.c;renderChips();render();return}
   if(t.classList.contains('add')){cart[t.dataset.b]=1;saveCart();syncBar();render();toast('اتضاف للسلة');return}
   if(t.dataset.a){var bb=t.dataset.b;if(t.dataset.a==='+')cart[bb]++;else{cart[bb]--;if(cart[bb]<=0)delete cart[bb]}saveCart();syncBar();renderDrawer();render();return}
+  if(t.id==='moreBtn'){SHOWN+=48;render(true);return}
   if(t.id==='openCart'){renderDrawer();openEl('drawer');return}
   if(t.id==='closeCart'||t.id==='closeSignup'){closeAll();return}
   if(t.id==='signupBtn'||t.id==='signupBtn2'){openEl('signupModal');return}
@@ -333,10 +349,13 @@ function sendSignup(){
   var msg='تسجيل عميل جديد — عِدّة%0Aالاسم: '+encodeURIComponent(f.name)+'%0Aالموبايل: '+encodeURIComponent(f.phone)+'%0Aعنوان المحل: '+encodeURIComponent(f.addr);
   setTimeout(function(){window.open('https://wa.me/'+WA+'?text='+msg,'_blank')},600);
   closeAll();toast('تم التسجيل')}
+function loadMe(){try{var m=JSON.parse(localStorage.getItem('edda_me')||'{}');
+  [['cName','sName','n'],['cPhone','sPhone','p'],['cAddr','sAddr','a']].forEach(function(a){if(m[a[2]]){document.getElementById(a[0]).value=m[a[2]];document.getElementById(a[1]).value=m[a[2]]}})}catch(e){}}
+function saveMe(f){try{localStorage.setItem('edda_me',JSON.stringify({n:f.name,p:f.phone,a:f.addr}))}catch(e){}}
 function sendOrder(){
   if(!cartCount()){toast('السلة فاضية');return}
   var f={name:document.getElementById('cName').value.trim(),phone:document.getElementById('cPhone').value.trim(),addr:document.getElementById('cAddr').value.trim()};
-  if(!valid(f))return;
+  if(!valid(f))return;saveMe(f);
   var lines=[],i=1;
   for(var b in cart){var p=byB(b);if(!p)continue;lines.push((i++)+') '+p.n+' × '+cart[b]+' = '+(p.p*cart[b])+' ج')}
   var total=cartTotal();
@@ -371,6 +390,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
 (function(){var words=['شفرات','واكس','ماكينات حلاقة','صبغات','شامبو','بلسم','كريمات','معقمات','أمشاط','مقصات','أربطة رقبة','بودرة','سيرم','زيوت','موس','جيل'];
   var s=words.map(function(w){return '<span>'+w+' ✦</span>'}).join('');
   document.getElementById('mq').innerHTML=s+s})();
+loadMe();
 /* boot */
 fetch('products.json').then(function(r){return r.json()}).then(function(d){
   PRODUCTS=d;document.getElementById('statN').textContent='+'+d.length;
