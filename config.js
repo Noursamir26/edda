@@ -1,1 +1,1 @@
-window.EDDA_API='';
+window.EDDA_API='https://script.google.com/macros/s/AKfycbx7t4pXjo7RJRctMvxdJ3xZyDq9ESOH1jhvF6t1EN9BYg4JWS5Fpnh70DqbfmaKouGI/exec';
