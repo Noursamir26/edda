@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم عِدّة</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1C1C20;--ink2:#3a3a40;--paper:#F7F4EE;--card:#fff;--line:#E7E0D2;--gold:#BF953F;--gold2:#A67F2E;--goldsoft:#F3EAD3;--red:#B3402E}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Tajawal',system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}
+header{background:var(--ink);color:#fff;padding:12px 0}
+header .wrap{display:flex;align-items:center;gap:12px}
+header img{height:40px;border-radius:6px;background:var(--paper)}
+header b{font-size:16px}
+header a{color:var(--gold);text-decoration:none;font-size:13px;margin-inline-start:auto}
+#gate{max-width:340px;margin:90px auto;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:16px;padding:30px 26px;text-align:center}
+#gate h1{font-family:'Amiri',serif;font-size:24px;margin-bottom:6px}
+#gate p{color:var(--ink2);font-size:13px;margin-bottom:16px}
+#pin{width:100%;text-align:center;font-size:24px;letter-spacing:10px;padding:10px;border:1px solid var(--line);border-radius:10px;font-family:inherit;outline:none}
+#pin:focus{border-color:var(--gold)}
+.btn{display:inline-block;border:1px solid var(--ink);background:var(--ink);color:#fff;font-family:inherit;font-size:14px;font-weight:700;padding:10px 18px;border-radius:10px;cursor:pointer;transition:all .15s;text-decoration:none}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.sm{padding:5px 12px;font-size:12.5px}
+#gate .btn{width:100%;margin-top:14px}
+.err{color:var(--red);font-size:13px;margin-top:8px;min-height:18px}
+#app{display:none}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:16px 0}
+.bar input[type=search]{flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-family:inherit;font-size:14px;background:#fff;outline:none}
+.bar input:focus{border-color:var(--gold)}
+.stat2{font-size:13px;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{background:var(--ink);color:#fff;font-size:12.5px;padding:10px 8px;text-align:right;font-weight:700}
+td{padding:7px 8px;border-top:1px solid var(--line);font-size:13px;vertical-align:middle}
+tr:hover td{background:#FBF9F4}
+td img{width:38px;height:38px;object-fit:contain;background:#FBF9F4;border-radius:6px}
+td input{width:100%;border:1px solid transparent;border-radius:7px;padding:6px 8px;font-family:inherit;font-size:13px;background:transparent}
+td input:focus{border-color:var(--gold);background:#FBF9F4;outline:none}
+td input.price{width:74px;text-align:center}
+.mono2{width:38px;height:38px;border-radius:6px;background:var(--ink);color:var(--gold);display:inline-flex;align-items:center;justify-content:center;font-family:'Amiri',serif;font-size:19px}
+#addBox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0 40px;display:none}
+#addBox.show{display:block}
+#addBox h3{font-size:15px;margin-bottom:10px}
+.frm{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.frm label{font-size:12px;font-weight:700;color:var(--ink2);display:block;margin-bottom:3px}
+.frm input,.frm select{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-family:inherit;font-size:13.5px;background:#FBF9F4;outline:none}
+.frm input:focus,.frm select:focus{border-color:var(--gold)}
+#status{position:fixed;bottom:14px;inset-inline:0;margin:0 auto;width:max-content;max-width:90vw;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
+#status.show{opacity:1}
+.dirty td input.price{border-color:var(--gold);background:var(--goldsoft)}
+@media(max-width:640px){.hideS{display:none}th,td{padding:6px 5px;font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <img src="logo.png" alt="عِدّة"><b>لوحة تحكم عِدّة</b>
+  <a href="index.html">← الموقع</a>
+</div></header>
+
+<div id="gate">
+  <h1>منطقة المدير</h1>
+  <p>دخول مخصص لصاحب المتجر فقط</p>
+  <input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off">
+  <button class="btn gold" id="enter">دخول</button>
+  <div class="err" id="gateErr"></div>
+</div>
+
+<div id="app"><div class="wrap">
+  <div class="bar">
+    <input type="search" id="q" placeholder="ابحث بالاسم أو الباركود…">
+    <select id="catF" style="border:1px solid var(--line);border-radius:10px;padding:10px;font-family:inherit;background:#fff"><option value="">كل التصنيفات</option></select>
+    <button class="btn sm" id="addToggle">+ منتج جديد</button>
+    <span class="stat2" id="count"></span>
+  </div>
+  <div id="addBox">
+    <h3>إضافة منتج جديد</h3>
+    <div class="frm">
+      <div><label>اسم المنتج *</label><input id="aName"></div>
+      <div><label>التصنيف *</label><select id="aCat"><option>عناية بالشعر وأدوات</option><option>عناية بالبشرة</option><option>مستلزمات حلاقة</option></select></div>
+      <div><label>سعر المصنع</label><input id="aCost" inputmode="decimal"></div>
+      <div><label>سعر البيع *</label><input id="aPrice" inputmode="decimal"></div>
+    </div>
+    <button class="btn gold sm" id="addSave" style="margin-top:12px">حفظ المنتج</button>
+    <span class="stat2" id="addMsg"></span>
+  </div>
+  <table>
+    <thead><tr><th style="width:46px"></th><th>المنتج</th><th class="hideS">الباركود</th><th style="width:90px">السعر (ج)</th><th style="width:70px"></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div style="height:60px"></div>
+</div></div>
+<div id="status"></div>
+<script src="config.js"></script>
+<script>
+var PIN_OK=false,PRODUCTS=[],EDIT={};
+function status(t){var e=document.getElementById('status');e.textContent=t;e.className='show';setTimeout(function(){e.className=''},2200)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function api(data,cb){if(!window.EDDA_API){cb&&cb(null);return}
+  var x=new XMLHttpRequest();x.open('POST',window.EDDA_API,true);x.setRequestHeader('Content-Type','text/plain;charset=utf-8');
+  x.onreadystatechange=function(){if(x.readyState===4){try{cb(JSON.parse(x.responseText))}catch(e){cb(null)}}};
+  try{x.send(JSON.stringify(data))}catch(e){cb(null)}}
+function tryPin(){
+  var p=document.getElementById('pin').value.trim();
+  if(!p)return;
+  if(!window.EDDA_API){
+    if(p===(window.EDDA_PIN||'2626')){enter(p)}else{document.getElementById('gateErr').textContent='كود غلط'}
+    return}
+  api({action:'login',pin:p},function(r){
+    if(r&&r.ok){enter(p)}else{document.getElementById('gateErr').textContent='كود غلط'}})}
+function enter(pin){
+  PIN_OK=pin;
+  try{sessionStorage.setItem('edda_pin',pin)}catch(e){}
+  document.getElementById('gate').style.display='none';
+  document.getElementById('app').style.display='block';
+  load()}
+function load(){
+  fetch('products.json').then(function(r){return r.json()}).then(function(d){
+    PRODUCTS=d;
+    if(window.EDDA_API){
+      fetch(window.EDDA_API+'?action=products').then(function(r){return r.json()}).then(function(live){
+        if(live&&live.products){var map={};live.products.forEach(function(lp){map[lp.b]=lp});
+          PRODUCTS.forEach(function(p){var lp=map[p.b];if(lp){p.p=lp.p;p.n=lp.n||p.n}})}
+        render()}).catch(function(){render()})
+    }else render();
+    var cf=document.getElementById('catF'),cs={};
+    PRODUCTS.forEach(function(p){cs[p.c]=1});
+    Object.keys(cs).forEach(function(c){var o=document.createElement('option');o.textContent=c;cf.appendChild(o)});
+  })}
+function render(){
+  var q=document.getElementById('q').value.trim(),cf=document.getElementById('catF').value;
+  var qq=q.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
+  var h='',n=0;
+  PRODUCTS.forEach(function(p){
+    if(cf&&p.c!==cf)return;
+    if(q){var nm=p.n.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');if(nm.indexOf(qq)<0&&p.b.indexOf(q)<0)return}
+    if(n>=300)return;n++;
+    h+='<tr data-b="'+p.b+'"><td>'+(p.i?'<img src="img/'+p.b+'.webp" alt="">':'<span class="mono2">ع</span>')+'</td>'+
+      '<td><input value="'+esc(p.n)+'" data-f="n"></td>'+
+      '<td class="hideS" style="color:#9a917c;font-size:11.5px">'+p.b+'</td>'+
+      '<td><input class="price" inputmode="decimal" value="'+p.p+'" data-f="p"></td>'+
+      '<td><button class="btn sm gold save" style="display:none">حفظ</button></td></tr>'});
+  document.getElementById('rows').innerHTML=h;
+  document.getElementById('count').textContent=n+' منتج'}
+document.getElementById('enter').addEventListener('click',tryPin);
+document.getElementById('pin').addEventListener('keydown',function(e){if(e.key==='Enter')tryPin()});
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('catF').addEventListener('change',render);
+document.getElementById('addToggle').addEventListener('click',function(){document.getElementById('addBox').classList.toggle('show')});
+document.getElementById('rows').addEventListener('input',function(e){
+  var tr=e.target.closest('tr');if(!tr)return;tr.classList.add('dirty');
+  var b=tr.querySelector('.save');if(b)b.style.display='inline-block'});
+document.getElementById('rows').addEventListener('click',function(e){
+  if(!e.target.classList.contains('save'))return;
+  var tr=e.target.closest('tr'),b=tr.dataset.b;
+  var nm=tr.querySelector('[data-f=n]').value.trim(),pr=parseFloat(tr.querySelector('[data-f=p]').value)||0;
+  if(!nm||pr<=0){status('راجع الاسم والسعر');return}
+  e.target.textContent='…';
+  api({action:'update',pin:PIN_OK,b:b,n:nm,p:pr},function(r){
+    var p=null;for(var i=0;i<PRODUCTS.length;i++)if(PRODUCTS[i].b===b)p=PRODUCTS[i];
+    if(p){p.n=nm;p.p=pr}
+    tr.classList.remove('dirty');e.target.style.display='none';e.target.textContent='حفظ';
+    status(r&&r.ok?'اتحفظ ✓':'اتحفظ محلي — هيترفع مع السيرفر')})});
+document.getElementById('addSave').addEventListener('click',function(){
+  var nm=document.getElementById('aName').value.trim(),ct=document.getElementById('aCat').value,
+      co=parseFloat(document.getElementById('aCost').value)||0,pr=parseFloat(document.getElementById('aPrice').value)||0;
+  if(!pr&&co)pr=Math.ceil(co*1.25);
+  if(!nm||pr<=0){document.getElementById('addMsg').textContent='اكتب الاسم وسعر البيع';return}
+  var b='N'+Date.now().toString(36).toUpperCase();
+  api({action:'add',pin:PIN_OK,b:b,n:nm,c:ct,cost:co,p:pr},function(r){
+    document.getElementById('addMsg').textContent=(r&&r.ok)?'اتضاف ✓':'اتسجل محلي — هيترفع مع السيرفر';
+    PRODUCTS.unshift({b:b,n:nm,c:ct,p:pr,i:0});render();
+    document.getElementById('aName').value='';document.getElementById('aCost').value='';document.getElementById('aPrice').value=''})});
+var sp=null;try{sp=sessionStorage.getItem('edda_pin')}catch(e){}
+if(sp){document.getElementById('pin').value=sp;tryPin()}
+</script>
+</body>
+</html>
