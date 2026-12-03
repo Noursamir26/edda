@@ -44,6 +44,9 @@ text-stroke:1.5px rgba(191,149,63,.22);pointer-events:none;user-select:none;whit
 .fl{position:absolute;border-radius:18px;background:#232329;border:1px solid var(--line);padding:10px;
 box-shadow:0 18px 50px rgba(0,0,0,.5);will-change:transform;animation:bob 7s ease-in-out infinite}
 .fl img{width:100%;height:100%;object-fit:contain;border-radius:10px;background:#F7F4EE}
+.fl .flmono{width:100%;height:100%;border-radius:10px;display:flex;align-items:center;justify-content:center;
+font-family:'Amiri',serif;font-size:44px;color:var(--gold2);background:linear-gradient(145deg,#2A2419,#1B1B20 60%);
+border:1px solid rgba(191,149,63,.35)}
 .fl.f1{width:120px;height:120px;top:16%;right:9%;animation-delay:0s}
 .fl.f2{width:96px;height:96px;top:24%;left:8%;animation-delay:1.4s}
 .fl.f3{width:110px;height:110px;bottom:20%;right:13%;animation-delay:2.6s}
@@ -62,7 +65,7 @@ background:var(--goldsoft);padding:6px 16px;border-radius:999px;margin-bottom:20
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 /* ---------- marquee ---------- */
 .marquee{background:linear-gradient(90deg,var(--golddeep),var(--gold),var(--golddeep));color:#171205;overflow:hidden;padding:10px 0;
-transform:rotate(-1.2deg) scale(1.02);margin:34px -20px;border-block:1px solid rgba(0,0,0,.25)}
+transform:rotate(-1.2deg);margin:34px 0;border-block:1px solid rgba(0,0,0,.25)}
 .marquee-in{display:flex;gap:34px;white-space:nowrap;font-weight:900;font-size:15px;animation:mq 26s linear infinite;width:max-content}
 @keyframes mq{to{transform:translateX(50%)}}
 /* ---------- sections ---------- */
@@ -98,7 +101,7 @@ section{padding:64px 0}
 .card:hover{transform:translateY(-4px);border-color:rgba(191,149,63,.5);box-shadow:0 14px 34px rgba(0,0,0,.35)}
 .card .ph{aspect-ratio:1;background:#F7F4EE;display:flex;align-items:center;justify-content:center}
 .card .ph img{width:84%;height:84%;object-fit:contain}
-.card .ph .mono{width:62px;height:62px;border-radius:50%;background:#1C1C20;color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;font-size:32px}
+.card .ph .mono{width:100%;height:100%;background:linear-gradient(150deg,#F2E9D4,#E7DCC0 55%,#EFE6D2);color:#A8843A;display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;font-size:64px;text-shadow:0 1px 0 #fff}
 .card .bd{padding:11px 13px 13px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card .nm{font-size:13.5px;font-weight:700;line-height:1.5;min-height:3em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .pr{margin-top:auto;display:flex;align-items:baseline;gap:5px}
@@ -156,7 +159,7 @@ footer img{height:42px;border-radius:8px}
 footer .fx{font-size:13px;color:var(--ink2)}
 footer .fx b{color:var(--ink)}
 footer a{color:var(--gold2);text-decoration:none;font-weight:700}
-@media(max-width:640px){.toolbar{top:62px}.grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.nav .txt{display:none}.logo{height:40px}.fl.f1{width:84px;height:84px}.fl.f3{width:80px;height:80px}.fl.f2,.fl.f4{display:none}}
+@media(max-width:640px){.toolbar{top:62px}.header-in{gap:8px}.nav{gap:6px}.btn{padding:8px 13px;font-size:13px}.hero p{padding:0 8px}.grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.nav .txt{display:none}.logo{height:40px}.fl.f1{width:84px;height:84px}.fl.f3{width:80px;height:80px}.fl.f2,.fl.f4{display:none}}
 </style>
 </head>
 <body>
@@ -176,10 +179,10 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
 <section class="hero" id="hero" style="padding:0">
   <div class="hero-glow"></div>
   <div class="bigword">عِدّة</div>
-  <div class="fl f1" data-r="14"><img src="img/6223002841677.webp" alt="" onerror="this.parentNode.style.display='none'"></div>
-  <div class="fl f2" data-r="-10"><img src="img/11137.webp" alt="" onerror="this.parentNode.style.display='none'"></div>
-  <div class="fl f3" data-r="8"><img src="img/7702018886364.webp" alt="" onerror="this.parentNode.style.display='none'"></div>
-  <div class="fl f4" data-r="-14"><img src="img/7702018587230.webp" alt="" onerror="this.parentNode.style.display='none'"></div>
+  <div class="fl f1" data-r="14"><img src="img/6223002841677.webp" alt="" onerror="this.outerHTML='<div class=flmono>ع</div>'"></div>
+  <div class="fl f2" data-r="-10"><img src="img/11137.webp" alt="" onerror="this.outerHTML='<div class=flmono>ع</div>'"></div>
+  <div class="fl f3" data-r="8"><img src="img/7702018886364.webp" alt="" onerror="this.outerHTML='<div class=flmono>ع</div>'"></div>
+  <div class="fl f4" data-r="-14"><img src="img/7702018587230.webp" alt="" onerror="this.outerHTML='<div class=flmono>ع</div>'"></div>
   <div class="hero-in rv on">
     <span class="kicker">توريد جملة لصالونات الحلاقة — إسكندرية</span>
     <h1>كل عِدّة محلك<br><em>من مكان واحد</em></h1>
@@ -256,6 +259,8 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
   <div class="fl"><img id="logoImg2" src="logo.png" alt="عِدّة"><div class="fx"><b>عِدّة</b><br>مستلزمات الحلاقين — جملة</div></div>
   <div class="fx">للطلب والاستفسار: <a href="https://wa.me/201221294046" target="_blank" rel="noopener">01221294046 (واتساب)</a><br>إسكندرية، مصر</div>
 </div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="config.js"></script>
 <script>
 var WA='201221294046';
@@ -344,10 +349,23 @@ var hdr=document.getElementById('hdr');
 addEventListener('scroll',function(){hdr.className=scrollY>10?'scr':''},{passive:true});
 var io=('IntersectionObserver'in window)?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12}):null;
 document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('on')});
-var hero=document.getElementById('hero'),fls=document.querySelectorAll('.fl'),tick=false;
-addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;
-  var y=scrollY;if(y>innerHeight)return;
-  fls.forEach(function(f){var r=parseFloat(f.dataset.r)||10;f.style.transform='translateY('+(y*-.06*(r>0?1:-1))+'px) rotate('+(y*.02*(r>0?1:-1))+'deg)'})})},{passive:true});
+var reduced=matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var fls=document.querySelectorAll('.fl');
+if(window.gsap&&window.ScrollTrigger&&!reduced){
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from('.hero-in > *',{y:34,opacity:0,duration:.9,ease:'power3.out',stagger:.09,delay:.15});
+  gsap.from('.fl',{scale:.4,opacity:0,duration:1.1,ease:'back.out(1.6)',stagger:.12,delay:.35});
+  gsap.to('.bigword',{yPercent:26,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero-in',{y:-70,opacity:.15,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'75% top',scrub:true}});
+  fls.forEach(function(f,i){var r=parseFloat(f.dataset.r)||10;
+    gsap.to(f,{y:(r>0?-1:1)*(90+i*24),rotation:r*2.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1.1}})});
+  gsap.from('.marquee',{y:40,opacity:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:'.marquee',start:'top 92%'}});
+}else{
+  var tick=false;
+  addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;
+    var y=scrollY;if(y>innerHeight)return;
+    fls.forEach(function(f){var r=parseFloat(f.dataset.r)||10;f.style.transform='translateY('+(y*-.06*(r>0?1:-1))+'px) rotate('+(y*.02*(r>0?1:-1))+'deg)'})})},{passive:true});
+}
 /* marquee */
 (function(){var words=['شفرات','واكس','ماكينات حلاقة','صبغات','شامبو','بلسم','كريمات','معقمات','أمشاط','مقصات','أربطة رقبة','بودرة','سيرم','زيوت','موس','جيل'];
   var s=words.map(function(w){return '<span>'+w+' ✦</span>'}).join('');
