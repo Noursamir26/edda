@@ -1,0 +1,1 @@
+window.EDDA_API='';
