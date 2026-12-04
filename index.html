@@ -188,7 +188,9 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
 .hint.warn{color:#E5A08F}
 #dDlv.free{color:#8FD19E}
 .pollink{display:block;text-align:center;font-size:12.5px;font-weight:700;color:var(--gold2);text-decoration:underline;margin-top:10px}
-.pbox{max-height:min(86vh,640px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pbox{max-height:min(88vh,660px);display:flex;flex-direction:column;overflow:hidden}
+.pscroll{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:0;overscroll-behavior:contain}
+.pfoot{flex:none;padding-top:30px;margin-top:-30px;background:linear-gradient(180deg,rgba(23,23,27,0),#17171B 24px)}
 .pbox h4{font-family:'Amiri',serif;font-size:15.5px;color:var(--gold2);margin:14px 0 3px}
 .pbox p,.pbox li{font-size:13px;color:var(--ink2);line-height:1.7}
 .pbox ul{padding-inline-start:16px}
@@ -304,6 +306,7 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
     <button class="x" id="closePolicy">×</button>
     <h3>سياسة الخدمة</h3>
     <div class="sub">اقرأها قبل ما تبعت أول طلب — مرة واحدة بس.</div>
+    <div class="pscroll">
     <div class="pline"><span>نطاق التوصيل</span><b>إسكندرية فقط</b></div>
     <div class="pline"><span>مصاريف التوصيل</span><b id="pDlv2">30 جنيه</b></div>
     <div class="pline"><span>توصيل مجاني</span><b id="pFree2">من 500 جنيه</b></div>
@@ -315,9 +318,12 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
     <p>الصور دي بتتحفظ عندنا بشكل خاص، ومش بتتنشر على الموقع ولا بتتشارك مع أي حد تاني، وبتستخدم بس لضمان الحساب. مش مطلوبة من العميل اللي بيدفع كاش.</p>
     <h4>بياناتك</h4>
     <p>الاسم والموبايل وعنوان المحل بنستخدمهم لتوصيل الطلبات والتواصل معاك بس.</p>
+    </div>
+    <div class="pfoot">
     <label class="pchk" id="pchkBox"><input type="checkbox" id="polChk"><span>أوافق على سياسة الخدمة وشروط التوصيل، وأوافق على شرط صورة البطاقة لو طلبت الشراء بالآجل.</span></label>
     <button class="btn" id="polGo" disabled>موافق، كمّل الطلب</button>
     <a class="pollink" href="policy.html" target="_blank">اقرأ السياسة كاملة</a>
+    </div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
