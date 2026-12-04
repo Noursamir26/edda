@@ -51,6 +51,25 @@ td input.price{width:74px;text-align:center}
 #status{position:fixed;bottom:14px;inset-inline:0;margin:0 auto;width:max-content;max-width:90vw;background:var(--gold);color:#171205;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
 #status.show{opacity:1}
 .dirty td input.price{border-color:var(--gold);background:var(--goldsoft)}
+.tabs{display:flex;gap:8px;padding:14px 0 2px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink2);font-family:inherit;font-size:13.5px;font-weight:800;padding:9px 16px;border-radius:11px 11px 0 0;cursor:pointer;border-bottom:0}
+.tab.on{background:var(--gold);color:#171205;border-color:var(--gold)}
+.sel{border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-family:inherit;font-size:13px;background:var(--card);color:var(--ink)}
+.addbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.addbox h3{font-size:15px;margin-bottom:10px}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:10px 0}
+.ord .r1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ord .nm{font-size:15px;font-weight:800}
+.ord .oid{font-size:11px;color:#6E6858}
+.ord .ad{font-size:12.5px;color:var(--ink2);margin-top:3px}
+.ord .it{font-size:11.5px;color:#9a917c;white-space:pre-line;margin-top:6px;max-height:74px;overflow:hidden}
+.ord .row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.ord .tot{font-weight:800;color:var(--gold2);font-size:14.5px;margin-inline-start:auto}
+.badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#25252B;color:var(--ink2)}
+.badge.new{background:rgba(191,149,63,.18);color:var(--gold2)}
+.badge.delivered{background:rgba(78,158,99,.18);color:#8FD19E}
+.badge.failed{background:rgba(179,64,46,.18);color:#E5A08F}
+.badge.out{background:rgba(90,140,200,.18);color:#9FC2E8}
 @media(max-width:640px){.hideS{display:none}th,td{padding:6px 5px;font-size:12px}}
 </style>
 </head>
@@ -69,6 +88,11 @@ td input.price{width:74px;text-align:center}
 </div>
 
 <div id="app"><div class="wrap">
+  <div class="tabs">
+    <button class="tab on" data-tab="prod">المنتجات</button>
+    <button class="tab" data-tab="orders">الطلبات</button>
+    <button class="tab" data-tab="cour">المندوبين</button>
+  </div>
   <div class="bar">
     <input type="search" id="q" placeholder="ابحث بالاسم أو الباركود…">
     <select id="catF" style="border:1px solid var(--line);border-radius:10px;padding:10px;font-family:inherit;background:var(--card)"><option value="">كل التصنيفات</option></select>
@@ -90,6 +114,27 @@ td input.price{width:74px;text-align:center}
     <thead><tr><th style="width:46px"></th><th>المنتج</th><th class="hideS">الباركود</th><th style="width:90px">السعر (ج)</th><th style="width:70px"></th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
+  <div id="viewOrders" style="display:none">
+    <div class="bar" style="padding-top:6px">
+      <select id="fStatus" class="sel"><option value="">كل الحالات</option><option value="new">جديد</option><option value="confirmed">تم التأكيد</option><option value="out">في الطريق</option><option value="delivered">تم التسليم</option><option value="failed">مش مستلم</option><option value="canceled">ملغي</option></select>
+      <button class="btn sm" id="reloadOrders">تحديث</button>
+      <span class="stat2" id="ordStat"></span>
+    </div>
+    <div id="ordList"></div>
+  </div>
+  <div id="viewCour" style="display:none">
+    <div id="addBox2" class="addbox" style="display:block">
+      <h3>مندوب جديد</h3>
+      <div class="frm">
+        <div><label>الاسم *</label><input id="cName2"></div>
+        <div><label>الموبايل *</label><input id="cPhone2" inputmode="tel"></div>
+        <div><label>الشفرة *</label><input id="cCode2" inputmode="numeric" maxlength="6"></div>
+      </div>
+      <button class="btn gold sm" id="addCourier" style="margin-top:12px">إضافة المندوب</button>
+      <span class="stat2" id="cMsg"></span>
+    </div>
+    <div id="courList"></div>
+  </div>
   <div style="height:60px"></div>
 </div></div>
 <div id="status"></div>
@@ -97,6 +142,7 @@ td input.price{width:74px;text-align:center}
 <script>
 var PIN_OK=false,PRODUCTS=[],EDIT={};
 function status(t){var e=document.getElementById('status');e.textContent=t;e.className='show';setTimeout(function(){e.className=''},2200)}
+var status_=status;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function api(data,cb){if(!window.EDDA_API){cb&&cb(null);return}
   var x=new XMLHttpRequest();x.open('POST',window.EDDA_API,true);x.setRequestHeader('Content-Type','text/plain;charset=utf-8');
@@ -173,6 +219,76 @@ document.getElementById('addSave').addEventListener('click',function(){
     document.getElementById('addMsg').textContent=(r&&r.ok)?'اتضاف ✓':'اتسجل محلي — هيترفع مع السيرفر';
     PRODUCTS.unshift({b:b,n:nm,c:ct,p:pr,i:0});render();
     document.getElementById('aName').value='';document.getElementById('aCost').value='';document.getElementById('aPrice').value=''})});
+/* ===== tabs ===== */
+var ORDERS=[],COUR=[];
+function tab(t){
+  var isP=t==='prod',isO=t==='orders',isC=t==='cour';
+  document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t)});
+  document.querySelector('.bar').style.display=isP?'flex':'none';
+  document.querySelector('table').style.display=isP?'table':'none';
+  document.getElementById('viewOrders').style.display=isO?'block':'none';
+  document.getElementById('viewCour').style.display=isC?'block':'none';
+  if(isO)loadOrders();
+  if(isC)loadCouriers();
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('button'):null;if(!b)return;
+  if(b.dataset&&b.dataset.tab){tab(b.dataset.tab);return}
+  if(b.id==='reloadOrders'){loadOrders();return}
+  if(b.id==='addCourier'){addCourier();return}
+});
+var ST={new:'جديد',confirmed:'تم التأكيد',out:'في الطريق',delivered:'تم التسليم',failed:'مش مستلم',canceled:'ملغي'};
+function loadOrders(){
+  var l=document.getElementById('ordList');
+  l.innerHTML='<div class="stat2" style="padding:16px 0">بجيب الطلبات…</div>';
+  api({action:'orders',pin:PIN_OK},function(r){
+    if(!r||!r.ok){l.innerHTML='<div class="addbox"><h3>الطلبات لسه محتاجة تفعيل</h3><div class="stat2">السكربت محتاج يتظبط مرة واحدة: الصق ملف EDDA_ORDERS.gs وضيف سطر واحد في doPost، وبعدها الطلبات هتظهر هنا. الخطوات في ملف تركيب-الطلبات-والمندوبين.md.</div></div>';document.getElementById('ordStat').textContent='';return}
+    ORDERS=r.orders||[];COUR=r.couriers||[];
+    renderOrders()})}
+function renderOrders(){
+  var f=document.getElementById('fStatus').value,l=document.getElementById('ordList'),h='',n=0;
+  for(var i=0;i<ORDERS.length;i++){
+    var o=ORDERS[i],st=o.status||'new';
+    if(f&&st!==f)continue;n++;
+    var opts='',cos='<option value="">— من غير مندوب —</option>';
+    for(var k=0;k<COUR.length;k++){
+      var c=COUR[k];
+      cos+='<option value="'+esc(c.id)+'"'+(String(o.courier)===String(c.id)?' selected':'')+'>'+esc(c.name)+'</option>';
+    }
+    for(var key in ST){opts+='<option value="'+key+'"'+(st===key?' selected':'')+'>'+ST[key]+'</option>'}
+    var d=o.ts?new Date(o.ts):null;
+    var when=d&&!isNaN(d)?d.toLocaleString('ar-EG',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+    h+='<div class="ord"><div class="r1"><div><div class="nm">'+esc(o.name)+'</div><div class="oid">'+esc(o.id)+' · '+when+'</div></div><span class="badge '+(st||'new')+'">'+(ST[st]||st)+'</span></div>'+
+      '<div class="ad">'+esc(o.address)+' · <b style="color:#BF953F">'+esc(o.phone)+'</b></div>'+
+      '<div class="it">'+esc(o.items||'')+'</div>'+
+      '<div class="row"><span class="badge">'+esc(o.pay||'كاش')+'</span><span class="tot">'+Number(o.total||0).toLocaleString('en-US')+' جنيه</span></div>'+
+      '<div class="row"><select class="sel st" data-id="'+esc(o.id)+'">'+opts+'</select><select class="sel co" data-id="'+esc(o.id)+'">'+cos+'</select></div></div>';
+  }
+  l.innerHTML=h||'<div class="stat2" style="padding:16px 0">مفيش طلبات في الفلتر ده.</div>';
+  document.getElementById('ordStat').textContent=n+' طلب';
+  l.querySelectorAll('select.st').forEach(function(sel){sel.addEventListener('change',function(){setOrder(sel.dataset.id,sel.value,null)})});
+  l.querySelectorAll('select.co').forEach(function(sel){sel.addEventListener('change',function(){setOrder(sel.dataset.id,null,sel.value)})});
+}
+function setOrder(id,status,courier){
+  var d={action:'setstatus',pin:PIN_OK,id:id};
+  if(status)d.status=status;
+  if(courier!==null&&courier!==undefined)d.courier=courier;
+  api(d,function(r){status_(r&&r.ok?'اتحفظ ✓':'مش قادر أحفظ');loadOrders()})}
+function loadCouriers(){
+  var l=document.getElementById('courList');l.innerHTML='<div class="stat2" style="padding:10px 0">بجيب المندوبين…</div>';
+  api({action:'couriers',pin:PIN_OK},function(r){
+    if(!r||!r.ok){l.innerHTML='<div class="stat2" style="padding:10px 0">المندوبين محتاجين تفعيل السكربت (نفس خطوات الطلبات).</div>';return}
+    var cs=r.couriers||[],h='';
+    for(var i=0;i<cs.length;i++){var c=cs[i];
+      h+='<div class="ord"><div class="r1"><div><div class="nm">'+esc(c.name)+'</div><div class="oid">'+esc(c.phone)+' · '+esc(c.id)+'</div></div><span class="badge new">مندوب</span></div></div>'}
+    l.innerHTML=h||'<div class="stat2" style="padding:10px 0">مفيش مندوبين لسه.</div>'})}
+function addCourier(){
+  var n=document.getElementById('cName2').value.trim(),p=document.getElementById('cPhone2').value.trim(),c=document.getElementById('cCode2').value.trim();
+  if(!n||!/^01\d{9}$/.test(p)||!c){document.getElementById('cMsg').textContent='اكتب الاسم وموبايل صحيح وشفرة';return}
+  api({action:'addcourier',pin:PIN_OK,name:n,phone:p,code:c},function(r){
+    document.getElementById('cMsg').textContent=(r&&r.ok)?'اتضاف ✓':'مش قادر أضيف — السكربت متفعلش';
+    if(r&&r.ok){document.getElementById('cName2').value='';document.getElementById('cPhone2').value='';document.getElementById('cCode2').value='';loadCouriers()}})}
+document.getElementById('fStatus').addEventListener('change',renderOrders);
 var sp=null;try{sp=sessionStorage.getItem('edda_pin')}catch(e){}
 if(sp){document.getElementById('pin').value=sp;tryPin()}
 </script>
