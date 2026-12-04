@@ -122,10 +122,11 @@ border:1px solid rgba(191,149,63,.4);color:var(--ink);display:none;padding:10px 
 .overlay.show{display:block}
 .drawer{position:fixed;top:0;bottom:0;left:0;width:min(430px,95vw);background:var(--bg2);border-inline-end:1px solid var(--line);z-index:70;transform:translateX(-105%);transition:transform .3s ease;display:flex;flex-direction:column}
 .drawer.show{transform:translateX(0)}
+.drawer{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .drawer .dh{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
 .drawer h3{font-size:17px}
 .x{border:0;background:none;font-size:24px;cursor:pointer;color:var(--ink2);line-height:1}
-.ditems{flex:1;overflow-y:auto;padding:12px 16px}
+.ditems{flex:0 0 auto;overflow:visible;padding:12px 16px}
 .ditem{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:8px}
 .ditem img{width:46px;height:46px;object-fit:contain;border-radius:8px;background:#F7F4EE}
 .ditem .inm{flex:1;font-size:12.5px;font-weight:700;line-height:1.45}
@@ -181,6 +182,22 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
 .dlvbar{background:var(--goldsoft);border-block:1px solid rgba(191,149,63,.3);color:var(--gold2);text-align:center;font-weight:800;font-size:13.5px;padding:9px 12px;margin-top:-6px}
 .sumrow{display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2);margin-top:8px}.sumrow b{color:var(--ink)}
 .alx{font-weight:700;color:var(--gold2)}.alxn{color:var(--gold2);font-weight:700;margin-bottom:6px}
+/* ---------- service policy / limits ---------- */
+.btn[disabled]{opacity:.45;pointer-events:none;filter:grayscale(.35)}
+.hint{font-size:12.5px;font-weight:700;color:var(--gold2);text-align:center;margin:2px 0 8px;min-height:16px}
+.hint.warn{color:#E5A08F}
+#dDlv.free{color:#8FD19E}
+.pollink{display:block;text-align:center;font-size:12.5px;font-weight:700;color:var(--gold2);text-decoration:underline;margin-top:10px}
+.pbox{max-height:min(86vh,640px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pbox h4{font-family:'Amiri',serif;font-size:15.5px;color:var(--gold2);margin:14px 0 3px}
+.pbox p,.pbox li{font-size:13px;color:var(--ink2);line-height:1.7}
+.pbox ul{padding-inline-start:16px}
+.pbox .pline{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:6px 0;font-size:13px}
+.pbox .pline b{color:var(--ink);font-weight:800}
+.pchk{display:flex;align-items:flex-start;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:14px;cursor:pointer}
+.pchk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#BF953F}
+.pchk span{font-size:12.8px;font-weight:700;line-height:1.6;color:var(--ink)}
+.pchk.on{border-color:rgba(191,149,63,.55);background:var(--goldsoft)}
 </style>
 </head>
 <body>
@@ -216,7 +233,7 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
   <div class="scrollhint">اسكرول<span></span></div>
 </section>
 
-<div class="dlvbar">🚚 التوصيل داخل إسكندرية فقط · 30 جنيه للطلب</div>
+<div class="dlvbar" id="dlvbar">🚚 التوصيل داخل إسكندرية فقط · 30 جنيه للطلب</div>
 <div class="mqwrap"><div class="marquee"><div class="marquee-in" id="mq"></div></div></div>
 
 <section id="why"><div class="wrap">
@@ -225,12 +242,12 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
     <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div><b>كل المستهلكات في مكان واحد</b><span>شفرات، واكس، صبغات، شامبو، معقمات — قايمة كاملة بتتجدد.</span></div>
     <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><b>أسعار جملة واضحة</b><span>السعر مكتوب قدام كل منتج — مفيش مفاجآت ولا مكالمات.</span></div>
     <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.9 8.9 0 0 1-4-1L3 20l1.3-5.2a8.2 8.2 0 0 1-1-4A8.4 8.4 0 0 1 12 3.2a8.4 8.4 0 0 1 9 8.3z"/></svg></div><b>طلب في دقيقة على واتساب</b><span>اختار منتجاتك، اكتب بياناتك، والطلب يوصلنا جاهز.</span></div>
-    <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div><b>توصيل لباب المحل</b><span>داخل إسكندرية فقط — 30 جنيه للطلب. سجل عنوان محلك مرة واحدة وخلاص.</span></div>
+    <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div><b>توصيل لباب المحل</b><span>داخل إسكندرية فقط — 30 جنيه للطلب، ومجاني من 500 جنيه. أقل طلب 200 جنيه.</span></div>
   </div>
   <div class="stats rv">
     <div class="stat"><b id="statN">+480</b><span>منتج متاح</span></div>
-    <div class="stat"><b>جملة</b><span>أسعار للصالونات</span></div>
-    <div class="stat"><b>30 جنيه</b><span>توصيل إسكندرية فقط</span></div>
+    <div class="stat"><b>200 جنيه</b><span>أقل قيمة للطلب</span></div>
+    <div class="stat"><b>توصيل مجاني</b><span>للطلبات من 500 جنيه</span></div>
   </div>
 </div></section>
 
@@ -258,11 +275,13 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
     <label>رقم الموبايل *</label><input id="cPhone" inputmode="tel" placeholder="01xxxxxxxxx">
     <label>عنوان المحل * <small class="alx">(التوصيل لإسكندرية فقط)</small></label><input id="cAddr" placeholder="الحي / الشارع / علامة مميزة (داخل إسكندرية)">
     <div class="sumrow"><span>المنتجات</span><b id="dSub">0 جنيه</b></div>
-    <div class="sumrow"><span>التوصيل (إسكندرية فقط)</span><b>30 جنيه</b></div>
+    <div class="sumrow"><span>التوصيل (إسكندرية فقط)</span><b id="dDlv">30 جنيه</b></div>
     <div class="total"><span>الإجمالي</span><b id="dTotal">0 جنيه</b></div>
+    <div class="hint" id="dHint"></div>
     <button class="btn" id="sendOrder">أرسل الطلب عبر واتساب</button>
-    <div class="note alxn">🚚 التوصيل داخل إسكندرية فقط — 30 جنيه على كل طلب.</div>
+    <div class="note alxn" id="dNote">🚚 التوصيل داخل إسكندرية فقط — 30 جنيه، ومجاني من 500 جنيه.</div>
     <div class="note">هيفتح واتساب برسالة جاهزة فيها طلبك — دوس إرسال وهنكلمك للتأكيد.</div>
+    <a class="pollink" href="policy.html">سياسة الخدمة (التوصيل والآجل والضمان)</a>
   </div>
 </aside>
 <div class="modal" id="signupModal">
@@ -275,21 +294,53 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
       <label>رقم الموبايل *</label><input id="sPhone" inputmode="tel" placeholder="01xxxxxxxxx">
       <label>عنوان المحل * <small class="alx">(التوصيل لإسكندرية فقط)</small></label><input id="sAddr" placeholder="الحي / الشارع / علامة مميزة (داخل إسكندرية)">
       <button class="btn" id="sendSignup">تسجيل</button>
-      <div class="note alxn">🚚 بنوصّل داخل إسكندرية فقط، بـ 30 جنيه للطلب.</div>
+      <div class="note alxn">🚚 بنوصّل داخل إسكندرية فقط، بـ 30 جنيه للطلب — ومجاني من 500 جنيه. أقل طلب 200 جنيه.</div>
       <div class="note" id="signupMsg"></div>
     </div>
+  </div>
+</div>
+<div class="modal" id="policyModal">
+  <div class="box pbox">
+    <button class="x" id="closePolicy">×</button>
+    <h3>سياسة الخدمة</h3>
+    <div class="sub">اقرأها قبل ما تبعت أول طلب — مرة واحدة بس.</div>
+    <div class="pline"><span>نطاق التوصيل</span><b>إسكندرية فقط</b></div>
+    <div class="pline"><span>مصاريف التوصيل</span><b id="pDlv2">30 جنيه</b></div>
+    <div class="pline"><span>توصيل مجاني</span><b id="pFree2">من 500 جنيه</b></div>
+    <div class="pline"><span>أقل قيمة للطلب</span><b id="pMin2">200 جنيه</b></div>
+    <h4>تأكيد الطلب</h4>
+    <p>بعد ما تبعت الطلب، بيفتح واتساب برسالة فيها منتجاتك وبياناتك، وبنأكد معاك الطلب وميعاد التوصيل على واتساب.</p>
+    <h4>البيع بالآجل وضمان الهوية</h4>
+    <p>الآجل متاح لعملاء الجملة بعد موافقة الإدارة. لو طلبت تشتري بالآجل، بنطلب صورة بطاقة الرقم القومي (وش وضهر) كضمان، وبتتبعت على واتساب المحل بشكل خاص.</p>
+    <p>الصور دي بتتحفظ عندنا بشكل خاص، ومش بتتنشر على الموقع ولا بتتشارك مع أي حد تاني، وبتستخدم بس لضمان الحساب. مش مطلوبة من العميل اللي بيدفع كاش.</p>
+    <h4>بياناتك</h4>
+    <p>الاسم والموبايل وعنوان المحل بنستخدمهم لتوصيل الطلبات والتواصل معاك بس.</p>
+    <label class="pchk" id="pchkBox"><input type="checkbox" id="polChk"><span>أوافق على سياسة الخدمة وشروط التوصيل، وأوافق على شرط صورة البطاقة لو طلبت الشراء بالآجل.</span></label>
+    <button class="btn" id="polGo" disabled>موافق، كمّل الطلب</button>
+    <a class="pollink" href="policy.html" target="_blank">اقرأ السياسة كاملة</a>
   </div>
 </div>
 <div class="toast" id="toast"></div>
 <footer><div class="wrap">
   <div class="fl"><img id="logoImg2" src="logo.png" alt="عِدّة"><div class="fx"><b>عِدّة</b><br>مستلزمات الحلاقين — جملة</div></div>
-  <div class="fx">للطلب والاستفسار: <a href="https://wa.me/201221294046" target="_blank" rel="noopener">01221294046 (واتساب)</a><br>إسكندرية، مصر</div>
+  <div class="fx">للطلب والاستفسار: <a href="https://wa.me/201221294046" target="_blank" rel="noopener">01221294046 (واتساب)</a><br>إسكندرية، مصر<br><a href="policy.html">سياسة الخدمة</a></div>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="config.js"></script>
 <script>
-var WA='201221294046';var DELIVERY=30;
+var CONF=window.EDDA_CONF||{};
+var WA=CONF.wa||'201221294046',DELIVERY=CONF.delivery||30,MIN_ORDER=CONF.minOrder||200,FREE_FROM=CONF.freeFrom||500,POLICY_V=CONF.policyVersion||'v1';
+function dlvFee(sub){return sub>=FREE_FROM?0:DELIVERY}
+function agreed(){try{return localStorage.getItem('edda_pol')===POLICY_V}catch(e){return false}}
+function setConfText(){
+  var d=document.getElementById('dlvbar');
+  if(d)d.textContent='🚚 التوصيل داخل إسكندرية فقط · '+DELIVERY+' جنيه · أقل طلب '+MIN_ORDER+' جنيه · مجاني من '+FREE_FROM+' جنيه';
+  var n=document.getElementById('dNote');
+  if(n)n.textContent='🚚 التوصيل داخل إسكندرية فقط — '+DELIVERY+' جنيه، ومجاني من '+FREE_FROM+' جنيه.';
+  var a=document.getElementById('pDlv2');if(a)a.textContent=DELIVERY+' جنيه';
+  var b=document.getElementById('pFree2');if(b)b.textContent='من '+FREE_FROM+' جنيه';
+  var c=document.getElementById('pMin2');if(c)c.textContent=MIN_ORDER+' جنيه'}
 var LOGO64='data:image/webp;base64,UklGRr4EAABXRUJQVlA4ILIEAABQGgCdASqoAGAAPlEmkEWjoiGTaSTYOAUEtIBrRs/YAPQAqyj+jds/9h5c0+M/CcO+0j/gvyo4iTjX9H/1nGR21XkweJZQA/N/ns55npP/u+4T+q3/T/uXaK/bn2aSgJqRASQcboQfG274PfZcnGIex2btSGHmOGNc0Hcyv9l8hHE8lVXtKdtbMr0vX4ddd/nT5MvYo06yuNlJXa0rjMT99Oc0QEo6NHjr2NnxWO0d/f0jW0VRczh0DhztsnnRMTDUe887daf3Pv4EZldhiK2upBk60XVImFOQhUAA/v0dc7ChWpgAAU1yPb/AeN3Hv2s3Am8PCxijkFa+koit798KTV50ntO8PCykBqgMxa7yx4vHSzLbV3UDLLXAOsPnl7YuMbCGXxhN4iOERvVl4xL1k/D06U1oxtiKCdgyrnKzka5mKhODtvqxxyxSengQG2CKoLRa8tqSR1etpoRybz9XE1O13GxILJJYoCot4L4Z4CNLZwCD7frJx+2PSFejSPZW6BvXizVWjreXeYoWMYTGdT8ABiUUSbtDZOoH86fR4gBD6bue9O/WAG8/epzMf9132/d604OyJpwO6x7T78Z7NGA7mpzG0uwUeDvYxlUm3ubRX2ovaZ0rFfM2yEaaKT//pzv4erYIV+PAhPnv1OE6LrZbWAxpiO9P6ovHO7w/PnSugkc39fny5jNQB3nyaahr/WxnU4Ud4nRfYiLChw9UQhAaklpzytI1saVSoSEpr/ZePdznYL9EM75xv75vOhiUFkp9VH6cI/AO2yGiylDDeoylgNDDDGpxPkXESqXlov9/YIeNFk1h9pcdXeoenSLkXXVtm/WTiB3op8toHYuB+tiUEGokizMtmYPfpr+AfntMqVLJXJg1xbrSkdFVyw/CxsN3921cOBUjpn59N9TbUbJL6ZNP/0MjVxLsmBk0dVz/3ro/KX1M5aa2VX3ruqNksT4vqE5z2vrr9OYJBNynMTGOgoZi6b+gKAZIEyxQo3fg8Ej/ASSMhD8wF8SNtmzSlIxn4ZpuXF5pXBlzJgOxVQcKxPhn7cZVZHFN/qyXCA8XXa+hzky7+5ViEGXQqnTZy/45+MrIYe/OcZmQO5rckI81uWuFf9hjSinFkMez/+QvmXh38PPrmtSP4Gr/h36/Xd+ayu/N6PWKdTIe2I9WOEESV11hwj3tK9b1c+zkGmizfNZNkUc02hNXCBBCqO8SJ00vP3dag4NxGLIJKONuXc3K5C8VIeNYwzbj3k8POEgIx7B8MUz7+VvsHqEaIMWc+NnUiDYssgyFDWtd+cPj4X6W+fLC2OKRGiq9882fi4P2E06VZ+RzlhzgjnVtCVvWYOMQ6UWf7F60W66kM5z1wTT/P/waapoh6ZXnrLx8zF0P9kMGGuquMSk9LNgpup7c1lTwNrWMz6mwdlc4JjuZAtgWtv7zOUz9eJqLEB7cmuvI0nAulEvRiq+LObYfornTKRef+rrVELYTr17rdWFAacZ6kWpcRQZVkLW/yaQBK9IuIb2Fftqyk1S9xKRVDbQ/3a7CaLJ9Guirow5dN+Im7anV+6dO1pzV+3pllR0chNVk/nDq+RUw4coJ0cdAAAAAAA==';
 document.getElementById('logoImg').src=LOGO64;
 document.getElementById('logoImg2').src=LOGO64;
@@ -318,18 +369,25 @@ function saveCart(){try{localStorage.setItem('edda_cart',JSON.stringify(cart))}c
 function cartCount(){var n=0;for(var b in cart)n+=cart[b];return n}
 function byB(b){for(var i=0;i<PRODUCTS.length;i++)if(PRODUCTS[i].b===b)return PRODUCTS[i];return null}
 function cartTotal(){var t=0;for(var b in cart){var p=byB(b);if(p)t+=p.p*cart[b]}return t}
-function syncBar(){var n=cartCount();
+function syncBar(){var n=cartCount(),sub=cartTotal(),fee=dlvFee(sub);
   document.getElementById('cartbar').className='cartbar'+(n?' show':'');
   document.getElementById('cartN').textContent=n;
-  document.getElementById('cartT').textContent=money(cartTotal()+DELIVERY)+' · شامل التوصيل'}
+  document.getElementById('cartT').textContent=money(sub+fee)+(fee?' · شامل التوصيل':' · توصيل مجاني')}
 function renderDrawer(){var h='';
   for(var b in cart){var p=byB(b);if(!p)continue;
     h+='<div class="ditem">'+(p.i?'<img src="img/'+p.b+'.webp" alt="">':'')+'<div class="inm">'+esc(p.n)+'<div class="ipr">'+p.p+' جنيه</div></div><div class="qty"><button data-a="-" data-b="'+b+'">−</button><b>'+cart[b]+'</b><button data-a="+" data-b="'+b+'">+</button></div></div>'}
   document.getElementById('ditems').innerHTML=h||'<div class="empty">السلة فاضية — ضيف منتجات من الكتالوج.</div>';
-  document.getElementById('dSub').textContent=money(cartTotal());document.getElementById('dTotal').textContent=money(cartTotal()+DELIVERY)}
+  var sub=cartTotal(),fee=dlvFee(sub),btn=document.getElementById('sendOrder'),hint=document.getElementById('dHint'),dl=document.getElementById('dDlv');
+  document.getElementById('dSub').textContent=money(sub);
+  dl.textContent=(sub&&!fee)?'مجاني':money(fee);dl.className=(sub&&!fee)?'free':'';
+  document.getElementById('dTotal').textContent=money(sub+fee);
+  hint.className='hint';
+  if(!cartCount()){hint.textContent='';btn.disabled=true;btn.textContent='السلة فاضية'}
+  else if(sub<MIN_ORDER){hint.textContent='أقل قيمة للطلب '+money(MIN_ORDER)+' — باقي '+money(MIN_ORDER-sub);hint.className='hint warn';btn.disabled=true;btn.textContent='أقل طلب '+money(MIN_ORDER)}
+  else{hint.textContent=fee?'باقي '+money(FREE_FROM-sub)+' وتوصيلك يبقى مجاني':'توصيل مجاني ✓';btn.disabled=false;btn.textContent='أرسل الطلب عبر واتساب'}}
 function toast(t){var e=document.getElementById('toast');e.textContent=t;e.className='toast show';setTimeout(function(){e.className='toast'},1900)}
 function openEl(id){document.getElementById(id).classList.add('show');document.getElementById('overlay').classList.add('show')}
-function closeAll(){['drawer','signupModal'].forEach(function(i){document.getElementById(i).classList.remove('show')});document.getElementById('overlay').classList.remove('show')}
+function closeAll(){['drawer','signupModal','policyModal'].forEach(function(i){document.getElementById(i).classList.remove('show')});document.getElementById('overlay').classList.remove('show')}
 document.addEventListener('click',function(e){
   var t=e.target.closest?e.target.closest('button,a'):null;if(!t)return;
   if(t.dataset.c!==undefined&&t.classList.contains('chip')){CAT=t.dataset.c;renderChips();render();return}
@@ -340,7 +398,12 @@ document.addEventListener('click',function(e){
   if(t.id==='closeCart'||t.id==='closeSignup'){closeAll();return}
   if(t.id==='signupBtn'||t.id==='signupBtn2'){openEl('signupModal');return}
   if(t.id==='sendOrder'){sendOrder();return}
+  if(t.id==='polGo'){agreeAndOrder();return}
+  if(t.id==='closePolicy'){closeAll();return}
   if(t.id==='sendSignup'){sendSignup();return}});
+document.getElementById('polChk').addEventListener('change',function(){
+  document.getElementById('polGo').disabled=!this.checked;
+  document.getElementById('pchkBox').className='pchk'+(this.checked?' on':'')});
 document.getElementById('overlay').addEventListener('click',closeAll);
 document.getElementById('q').addEventListener('input',function(){Q=this.value.trim();render()});
 function valid(f){
@@ -366,14 +429,32 @@ function loadMe(){try{var m=JSON.parse(localStorage.getItem('edda_me')||'{}');
 function saveMe(f){try{localStorage.setItem('edda_me',JSON.stringify({n:f.name,p:f.phone,a:f.addr}))}catch(e){}}
 function sendOrder(){
   if(!cartCount()){toast('السلة فاضية');return}
+  var sub=cartTotal();
+  if(sub<MIN_ORDER){toast('أقل قيمة للطلب '+MIN_ORDER+' جنيه');renderDrawer();return}
   var f={name:document.getElementById('cName').value.trim(),phone:document.getElementById('cPhone').value.trim(),addr:document.getElementById('cAddr').value.trim()};
-  if(!valid(f))return;saveMe(f);
+  if(!valid(f))return;
+  if(!agreed()){openPolicy(f);return}
+  doOrder(f)}
+var PENDING=null;
+function openPolicy(f){PENDING=f;
+  document.getElementById('polChk').checked=false;
+  document.getElementById('pchkBox').className='pchk';
+  document.getElementById('polGo').disabled=true;
+  openEl('policyModal')}
+function agreeAndOrder(){
+  if(!document.getElementById('polChk').checked)return;
+  try{localStorage.setItem('edda_pol',POLICY_V)}catch(e){}
+  var f=PENDING;PENDING=null;closeAll();
+  if(f)doOrder(f)}
+function doOrder(f){
+  if(!cartCount()){toast('السلة فاضية');return}
+  saveMe(f);
   var lines=[],i=1;
   for(var b in cart){var p=byB(b);if(!p)continue;lines.push((i++)+') '+p.n+' × '+cart[b]+' = '+(p.p*cart[b])+' ج')}
-  var sub=cartTotal(),total=sub+DELIVERY;
-  var msg='طلب جديد من موقع عِدّة%0A----------%0A'+encodeURIComponent(lines.join('\n'))+'%0A----------%0Aالمنتجات: '+sub+' جنيه%0Aالتوصيل (إسكندرية): '+DELIVERY+' جنيه%0Aالإجمالي: '+total+' جنيه%0A%0Aالاسم: '+encodeURIComponent(f.name)+'%0Aالموبايل: '+encodeURIComponent(f.phone)+'%0Aعنوان المحل: '+encodeURIComponent(f.addr);
+  var sub=cartTotal(),fee=dlvFee(sub),total=sub+fee;
+  var msg='طلب جديد من موقع عِدّة%0A----------%0A'+encodeURIComponent(lines.join('\n'))+'%0A----------%0Aالمنتجات: '+sub+' جنيه%0Aالتوصيل (إسكندرية): '+(fee?fee+' جنيه':'مجاني')+'%0Aالإجمالي: '+total+' جنيه%0A%0Aالاسم: '+encodeURIComponent(f.name)+'%0Aالموبايل: '+encodeURIComponent(f.phone)+'%0Aعنوان المحل: '+encodeURIComponent(f.addr)+'%0A%0A✔️ موافق على سياسة الخدمة ('+POLICY_V+')';
   var items=[];for(var b2 in cart){var pp=byB(b2);if(pp)items.push({b:b2,q:cart[b2],p:pp.p})}
-  post({action:'order',name:f.name,phone:f.phone,address:f.addr,items:items,subtotal:sub,delivery:DELIVERY,total:total});
+  post({action:'order',name:f.name,phone:f.phone,address:f.addr,items:items,subtotal:sub,delivery:fee,total:total,policy:POLICY_V,agree:1,agreeAt:new Date().toISOString()});
   window.open('https://wa.me/'+WA+'?text='+msg,'_blank');
   cart={};saveCart();syncBar();renderDrawer();render();closeAll();toast('طلبك اتبعت — هنأكد معاك على واتساب')}
 /* motion: header, reveals, hero parallax */
@@ -403,6 +484,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
   var s=words.map(function(w){return '<span>'+w+' ✦</span>'}).join('');
   document.getElementById('mq').innerHTML=s+s})();
 loadMe();
+setConfText();
 /* boot */
 fetch('products.json').then(function(r){return r.json()}).then(function(d){
   PRODUCTS=d;document.getElementById('statN').textContent='+'+d.length;
