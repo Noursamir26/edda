@@ -395,7 +395,7 @@ try{cart=JSON.parse(localStorage.getItem('edda_cart')||'{}')}catch(e){cart={}}
 var CAT='الكل',Q='';
 function money(n){return n.toLocaleString('en-US')+' جنيه'}
 function ph(){return '<div class="mono">ع</div>'}
-function imgHtml(p){return p.i?'<img'+(p.k?' class="k"':'')+' src="img/'+p.b+'.webp" alt="" loading="lazy" decoding="async" onerror="this.outerHTML=ph()">':ph()}
+function imgHtml(p){return p.i?'<img'+(p.k?' class="k"':'')+' src="img/'+p.id+'.webp" alt="" loading="lazy" decoding="async" onerror="this.outerHTML=ph()">':ph()}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function cats(){var m={};PRODUCTS.forEach(function(p){m[p.c]=(m[p.c]||0)+1});return m}
 function renderChips(){var m=cats(),h='<button class="chip'+(CAT==='الكل'?' on':'')+'" data-c="الكل">الكل <span class="n">'+PRODUCTS.length+'</span></button>';
@@ -405,8 +405,8 @@ function matches(p){if(CAT!=='الكل'&&p.c!==CAT)return false;if(!Q)return tru
   var q=Q.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');var n=p.n.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
   return n.indexOf(q)>-1||p.b.indexOf(Q)>-1}
 var CHUNK=24,IDX=0,LOADED=0;
-function cardHtml(p){var inc=cart[p.b]?1:0;
-  return '<div class="card"><div class="ph">'+imgHtml(p)+'</div><div class="bd"><div class="nm">'+esc(p.n)+'</div><div class="pr"><b>'+p.p+'</b><span>جنيه</span></div><button class="add'+(inc?' in':'')+'" data-b="'+p.b+'">'+(inc?'في السلة ✓':'+ أضف للسلة')+'</button></div></div>'}
+function cardHtml(p){var inc=cart[p.id]?1:0;
+  return '<div class="card"><div class="ph">'+imgHtml(p)+'</div><div class="bd"><div class="nm">'+esc(p.n)+'</div><div class="pr"><b>'+p.p+'</b><span>جنيه</span></div><button class="add'+(inc?' in':'')+'" data-b="'+p.id+'">'+(inc?'في السلة ✓':'+ أضف للسلة')+'</button></div></div>'}
 function appendChunk(){var grid=document.getElementById('grid'),h='',added=0;
   while(IDX<PRODUCTS.length&&added<CHUNK){var p=PRODUCTS[IDX++];if(!matches(p))continue;h+=cardHtml(p);added++}
   if(h)grid.insertAdjacentHTML('beforeend',h);
@@ -422,7 +422,7 @@ function render(){IDX=0;LOADED=0;var g=document.getElementById('grid');g.innerHT
     io2.observe(st)}else{setTimeout(fillViewport,80)}})();
 function saveCart(){try{localStorage.setItem('edda_cart',JSON.stringify(cart))}catch(e){}}
 function cartCount(){var n=0;for(var b in cart)n+=cart[b];return n}
-function byB(b){for(var i=0;i<PRODUCTS.length;i++)if(PRODUCTS[i].b===b)return PRODUCTS[i];return null}
+function byB(b){for(var i=0;i<PRODUCTS.length;i++)if(PRODUCTS[i].id===b)return PRODUCTS[i];return null}
 function cartTotal(){var t=0;for(var b in cart){var p=byB(b);if(p)t+=p.p*cart[b]}return t}
 function syncBar(){var n=cartCount(),sub=cartTotal(),fee=dlvFee(sub);
   document.getElementById('cartbar').className='cartbar'+(n?' show':'');
@@ -430,7 +430,7 @@ function syncBar(){var n=cartCount(),sub=cartTotal(),fee=dlvFee(sub);
   document.getElementById('cartT').textContent=money(sub+fee)+(fee?' · شامل التوصيل':' · توصيل مجاني')}
 function renderDrawer(){var h='';
   for(var b in cart){var p=byB(b);if(!p)continue;
-    h+='<div class="ditem">'+(p.i?'<img src="img/'+p.b+'.webp" alt="">':'')+'<div class="inm">'+esc(p.n)+'<div class="ipr">'+p.p+' جنيه</div></div><div class="qty"><button data-a="-" data-b="'+b+'">−</button><b>'+cart[b]+'</b><button data-a="+" data-b="'+b+'">+</button></div></div>'}
+    h+='<div class="ditem">'+(p.i?'<img src="img/'+p.id+'.webp" alt="">':'')+'<div class="inm">'+esc(p.n)+'<div class="ipr">'+p.p+' جنيه</div></div><div class="qty"><button data-a="-" data-b="'+b+'">−</button><b>'+cart[b]+'</b><button data-a="+" data-b="'+b+'">+</button></div></div>'}
   document.getElementById('ditems').innerHTML=h||'<div class="empty">السلة فاضية — ضيف منتجات من الكتالوج.</div>';
   var sub=cartTotal(),fee=dlvFee(sub),btn=document.getElementById('sendOrder'),hint=document.getElementById('dHint'),dl=document.getElementById('dDlv');
   document.getElementById('dSub').textContent=money(sub);
@@ -516,7 +516,7 @@ function doOrder(f){
   for(var b in cart){var p=byB(b);if(!p)continue;lines.push((i++)+') '+p.n+' × '+cart[b]+' = '+(p.p*cart[b])+' ج')}
   var sub=cartTotal(),fee=dlvFee(sub),total=sub+fee;
   var msg='طلب جديد من موقع عِدّة%0A----------%0A'+encodeURIComponent(lines.join('\n'))+'%0A----------%0Aالمنتجات: '+sub+' جنيه%0Aالتوصيل (إسكندرية): '+(fee?fee+' جنيه':'مجاني')+'%0Aالإجمالي: '+total+' جنيه%0Aالدفع: '+(PAY==='credit'?'آجل (محتاج موافقة)':'كاش عند الاستلام')+'%0A%0Aالاسم: '+encodeURIComponent(f.name)+'%0Aالموبايل: '+encodeURIComponent(f.phone)+'%0Aعنوان المحل: '+encodeURIComponent(f.addr)+'%0A%0A✔️ موافق على سياسة الخدمة ('+POLICY_V+')'+(PAY==='credit'?' + ضمان البطاقة للآجل':'');
-  var items=[];for(var b2 in cart){var pp=byB(b2);if(pp)items.push({b:b2,q:cart[b2],p:pp.p})}
+  var items=[];for(var b2 in cart){var pp=byB(b2);if(pp)items.push({b:pp.id,id:pp.id,n:pp.n,q:cart[b2],p:pp.p})}
   post({action:'order',name:f.name,phone:f.phone,address:f.addr,items:items,subtotal:sub,delivery:fee,total:total,policy:POLICY_V,agree:1,agreeAt:new Date().toISOString(),pay:PAY,credit:PAY==='credit'?1:0});
   window.open('https://wa.me/'+WA+'?text='+msg,'_blank');
   cart={};saveCart();syncBar();renderDrawer();render();closeAll();toast('طلبك اتبعت — هنأكد معاك على واتساب')}
@@ -559,11 +559,11 @@ setConfText();
   if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:2500});else setTimeout(go,1400)})();
 /* boot */
 fetch('products.json').then(function(r){return r.json()}).then(function(d){
-  PRODUCTS=d;document.getElementById('statN').textContent='+'+d.length;
+  PRODUCTS=d;(function(){var ch=0;for(var k in cart){if(!byB(k)){delete cart[k];ch=1}}if(ch)saveCart()})();document.getElementById('statN').textContent='+'+d.length;
   renderChips();render();syncBar();
   if(window.EDDA_API){fetch(window.EDDA_API+'?action=products').then(function(r){return r.json()}).then(function(live){
     if(live&&live.products){var map={};live.products.forEach(function(lp){map[lp.b]=lp});
-      PRODUCTS.forEach(function(p){var lp=map[p.b];if(lp){p.p=lp.p;p.n=lp.n||p.n}});render()}}).catch(function(){})}
+      PRODUCTS.forEach(function(p){var lp=map[p.id];if(lp){p.p=lp.p;p.n=lp.n||p.n}});render()}}).catch(function(){})}
 }).catch(function(){document.getElementById('grid').innerHTML='<div class="empty">حصلت مشكلة في تحميل المنتجات — حدّث الصفحة.</div>'});
 </script>
 </body>

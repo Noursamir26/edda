@@ -168,7 +168,7 @@ function load(){
     if(window.EDDA_API){
       fetch(window.EDDA_API+'?action=products').then(function(r){return r.json()}).then(function(live){
         if(live&&live.products){var map={};live.products.forEach(function(lp){map[lp.b]=lp});
-          PRODUCTS.forEach(function(p){var lp=map[p.b];if(lp){p.p=lp.p;p.n=lp.n||p.n}})}
+          PRODUCTS.forEach(function(p){var lp=map[p.id];if(lp){p.p=lp.p;p.n=lp.n||p.n}})}
         render()}).catch(function(){render()})
     }else render();
     var cf=document.getElementById('catF'),cs={};
@@ -183,9 +183,9 @@ function render(){
     if(cf&&p.c!==cf)return;
     if(q){var nm=p.n.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');if(nm.indexOf(qq)<0&&p.b.indexOf(q)<0)return}
     if(n>=300)return;n++;
-    h+='<tr data-b="'+p.b+'"><td>'+(p.i?'<img src="img/'+p.b+'.webp" alt="">':'<span class="mono2">ع</span>')+'</td>'+
+    h+='<tr data-b="'+p.id+'"><td>'+(p.i?'<img src="img/'+p.id+'.webp" alt="">':'<span class="mono2">ع</span>')+'</td>'+
       '<td><input value="'+esc(p.n)+'" data-f="n"></td>'+
-      '<td class="hideS" style="color:#9a917c;font-size:11.5px">'+p.b+'</td>'+
+      '<td class="hideS" style="color:#9a917c;font-size:11.5px">'+p.id+'</td>'+
       '<td><input class="price" inputmode="decimal" value="'+p.p+'" data-f="p"></td>'+
       '<td><button class="btn sm gold save" style="display:none">حفظ</button></td></tr>'});
   document.getElementById('rows').innerHTML=h;
@@ -205,7 +205,7 @@ document.getElementById('rows').addEventListener('click',function(e){
   if(!nm||pr<=0){status('راجع الاسم والسعر');return}
   e.target.textContent='…';
   api({action:'update',pin:PIN_OK,b:b,n:nm,p:pr},function(r){
-    var p=null;for(var i=0;i<PRODUCTS.length;i++)if(PRODUCTS[i].b===b)p=PRODUCTS[i];
+    var p=null;for(var i=0;i<PRODUCTS.length;i++)if(PRODUCTS[i].id===b)p=PRODUCTS[i];
     if(p){p.n=nm;p.p=pr}
     tr.classList.remove('dirty');e.target.style.display='none';e.target.textContent='حفظ';
     status(r&&r.ok?'اتحفظ ✓':'اتحفظ محلي — هيترفع مع السيرفر')})});
@@ -217,7 +217,7 @@ document.getElementById('addSave').addEventListener('click',function(){
   var b='N'+Date.now().toString(36).toUpperCase();
   api({action:'add',pin:PIN_OK,b:b,n:nm,c:ct,cost:co,p:pr},function(r){
     document.getElementById('addMsg').textContent=(r&&r.ok)?'اتضاف ✓':'اتسجل محلي — هيترفع مع السيرفر';
-    PRODUCTS.unshift({b:b,n:nm,c:ct,p:pr,i:0});render();
+    PRODUCTS.unshift({b:b,id:b,n:nm,c:ct,p:pr,i:0});render();
     document.getElementById('aName').value='';document.getElementById('aCost').value='';document.getElementById('aPrice').value=''})});
 /* ===== tabs ===== */
 var ORDERS=[],COUR=[];
