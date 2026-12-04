@@ -217,6 +217,13 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
 .pchk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#BF953F}
 .pchk span{font-size:12.8px;font-weight:700;line-height:1.6;color:var(--ink)}
 .pchk.on{border-color:rgba(191,149,63,.55);background:var(--goldsoft)}
+
+@media(min-width:1200px){
+ .toolbar .wrap,main.wrap{max-width:1280px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+ .hero-in{max-width:720px}
+ .hero p{max-width:520px;font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -542,6 +549,9 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
 loadMe();
 setConfText();
 (function(){var v=document.getElementById('hvid');if(!v)return;
+  var wide=matchMedia&&matchMedia('(min-width:900px)').matches;
+  if(wide){v.setAttribute('poster','hero-poster-wide.webp');
+    var so=v.querySelector('source');if(so){so.setAttribute('src','hero-wide.mp4');try{v.load()}catch(e){}}}
   var rm=matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var sd=navigator.connection&&navigator.connection.saveData;
   if(rm||sd)return;
